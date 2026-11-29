@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Retrouvé — Plateforme de gestion des objets perdus et trouvés pour les étudiants et établissements de Brest (UBO, BU, résidences, sports, transports).">
+  <title>Retrouvé — Objets perdus et trouvés à Brest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand" id="brandHome" aria-label="Retrouvé, retour à l'accueil">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.5-3.5"></path>
+            <path d="M11 8v6"></path>
+            <path d="M8 11h6"></path>
+          </svg>
+        </span>
+        <span>
+          <strong class="brand-name">Retrouvé</strong>
+          <small class="brand-tag">Brest &amp; campus</small>
+        </span>
+      </a>
+
+      <div class="topbar-actions">
+        <button type="button" class="nav-pill" id="btnManagerNav" aria-pressed="false" aria-label="Espace établissements" title="Espace établissements">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 21h18"></path>
+            <path d="M5 21V7l7-4 7 4v14"></path>
+            <path d="M9 21v-6h6v6"></path>
+          </svg>
+          <span>Espace établissements</span>
+        </button>
+        <button type="button" class="icon-btn" id="btnTheme" aria-label="Changer le thème clair ou sombre" title="Changer le thème">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path><path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path><path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container main-content">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="hero-eyebrow">Réseau solidaire étudiant &amp; établissements</span>
+        <h1>Retrouvez vos objets perdus simplement.</h1>
+        <p class="lead">
+          Centralisez les objets trouvés sur les campus de l’UBO, dans les BU, résidences étudiantes, salles de sport et transports en commun.
+        </p>
+      </div>
+      <div class="stats-grid" aria-label="Aperçu de la plateforme">
+        <div class="stat-card">
+          <span class="stat-value" id="statAvailable">0</span>
+          <span class="stat-label">Objets en attente</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="statConfirmed">0</span>
+          <span class="stat-label">Confirmés en accueil</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="statPlaces">0</span>
+          <span class="stat-label">Lieux partenaires</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="tabs-wrap">
+      <div class="tabs" role="tablist" aria-label="Mode d'utilisation">
+        <button role="tab" id="tabLost" aria-selected="true" aria-controls="panelLost" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <span>J’ai perdu un objet</span>
+        </button>
+        <button role="tab" id="tabFound" aria-selected="false" aria-controls="panelFound" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14"></path>
+            <path d="M5 12h14"></path>
+          </svg>
+          <span>J’ai trouvé un objet</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ONGLET 1 : J'AI PERDU UN OBJET -->
+    <section class="panel" id="panelLost" role="tabpanel" aria-labelledby="tabLost">
+      <div class="search-card">
+        <div class="search-card-head">
+          <div>
+            <h2>Rechercher un objet trouvé</h2>
+            <p class="muted">Sélectionnez d’abord votre ville, puis filtrez par lieu, catégorie ou mot-clé.</p>
+          </div>
+          <button type="button" class="btn-text" id="btnResetFilters" hidden>Réinitialiser les filtres</button>
+        </div>
+
+        <div class="filters-grid">
+          <div class="field">
+            <label for="filterCity">1. Ville</label>
+            <select id="filterCity"></select>
+          </div>
+          <div class="field">
+            <label for="filterPlace">2. Lieu précis</label>
+            <select id="filterPlace"></select>
+          </div>
+          <div class="field">
+            <label for="filterCategory">Catégorie</label>
+            <select id="filterCategory"></select>
+          </div>
+          <div class="field">
+            <label for="filterStatus">Statut de dépôt</label>
+            <select id="filterStatus">
+              <option value="active">Disponibles (en attente)</option>
+              <option value="confirmed">Confirmés par l’établissement</option>
+              <option value="pending">En attente de confirmation</option>
+              <option value="recovered">Déjà récupérés</option>
+              <option value="all">Tous les statuts</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input id="filterQuery" type="search" placeholder="Ex. trousseau de clés, AirPods, carte Izilo, gourde bleue…" aria-label="Rechercher par mot-clé">
+        </div>
+
+        <div class="category-chips" id="categoryChips" aria-label="Filtres rapides par catégorie"></div>
+      </div>
+
+      <div class="results-bar">
+        <p class="results-count" id="resultsCount" aria-live="polite"></p>
+        <div class="selected-place-pill" id="selectedPlaceHint" hidden></div>
+      </div>
+
+      <div class="items-grid" id="itemsList"></div>
+    </section>
+
+    <!-- ONGLET 2 : J'AI TROUVÉ UN OBJET -->
+    <section class="panel" id="panelFound" role="tabpanel" aria-labelledby="tabFound" hidden>
+      <div class="form-card" id="foundFormWrap">
+        <div class="section-head">
+          <h2>Publier un objet trouvé</h2>
+          <p class="muted">Aidez son propriétaire à le retrouver rapidement en indiquant où vous l’avez déposé.</p>
+        </div>
+
+        <form id="foundForm" novalidate>
+          <div class="form-section">
+            <label for="photoInput">Photo de l’objet</label>
+            <label class="dropzone" for="photoInput" id="photoDropzone">
+              <div class="dropzone-placeholder" id="photoPlaceholder">
+                <span class="dropzone-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path>
+                    <circle cx="12" cy="13" r="3"></circle>
+                  </svg>
+                </span>
+                <strong>Ajouter ou prendre une photo</strong>
+                <span>Format JPG/PNG — Évitez d’afficher des visages ou numéros personnels</span>
+              </div>
+              <div class="dropzone-preview" id="photoPreview" hidden>
+                <img id="photoPreviewImg" alt="Aperçu de l’objet trouvé">
+                <button type="button" class="btn-remove-photo" id="btnRemovePhoto">Retirer la photo</button>
+              </div>
+            </label>
+            <input id="photoInput" type="file" accept="image/*" capture="environment" hidden>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="foundTitle">Nom court de l’objet <span class="req">*</span></label>
+              <input id="foundTitle" type="text" maxlength="60" placeholder="Ex. Trousseau de 3 clés, Écouteurs Sony…" required>
+            </div>
+            <div class="field">
+              <label for="foundCategory">Catégorie <span class="req">*</span></label>
+              <select id="foundCategory" required></select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="foundDescription">Description détaillée <span class="req">*</span></label>
+            <textarea id="foundDescription" rows="3" placeholder="Couleur, marque, signe distinctif, endroit exact où vous l’avez trouvé (ex. Amphi A, salle de lecture 2e étage)…" required></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="foundCity">Ville <span class="req">*</span></label>
+              <select id="foundCity" required></select>
+            </div>
+            <div class="field">
+              <label for="foundPlace">Lieu de dépôt <span class="req">*</span></label>
+              <select id="foundPlace" required></select>
+            </div>
+          </div>
+
+          <div class="place-preview" id="foundPlacePreview" aria-live="polite"></div>
+
+          <div class="field">
+            <label>Mode de remise</label>
+            <div class="radio-cards">
+              <label class="radio-card">
+                <input type="radio" name="depositMode" value="desk" checked>
+                <span>
+                  <strong>Déposé à l’accueil du lieu</strong>
+                  <small>L’établissement pourra confirmer sa disponibilité en attente de récupération.</small>
+                </span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="depositMode" value="keeper">
+                <span>
+                  <strong>Je le garde avec moi pour le moment</strong>
+                  <small>Le propriétaire vous contactera directement via la messagerie intégrée.</small>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="foundBy">Votre prénom ou pseudo (facultatif)</label>
+              <input id="foundBy" type="text" maxlength="40" placeholder="Ex. Camille">
+            </div>
+            <div class="field">
+              <label for="foundSpot">Précision sur la trouvaille (facultatif)</label>
+              <input id="foundSpot" type="text" maxlength="60" placeholder="Ex. Table près de l’entrée">
+            </div>
+          </div>
+
+          <p class="form-error" id="foundFormError" role="alert" hidden></p>
+
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">Publier l’annonce</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="success-card" id="foundSuccess" hidden>
+        <div class="success-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 6 9 17l-5-5"></path>
+          </svg>
+        </div>
+        <h2>Annonce publiée avec succès</h2>
+        <p class="muted" id="foundSuccessMsg">
+          Votre objet est maintenant visible dans « J’ai perdu un objet ». Le lieu de dépôt pourra confirmer qu’il est bien arrivé à l’accueil.
+        </p>
+        <div class="success-actions">
+          <button class="btn btn-primary" id="btnSeePublished" type="button">Voir dans la liste</button>
+          <button class="btn btn-secondary" id="btnPublishAnother" type="button">Publier un autre objet</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESPACE ÉTABLISSEMENTS -->
+    <section class="panel" id="panelManager" hidden>
+      <div class="manager-banner">
+        <div>
+          <span class="hero-eyebrow">Espace partenaires &amp; lieux de dépôt</span>
+          <h2>Gestion de votre point d’accueil</h2>
+          <p class="muted">
+            Confirmez la présence physique des objets déposés chez vous et mettez à jour leur statut lorsqu’un propriétaire vient les récupérer.
+          </p>
+        </div>
+        <button type="button" class="btn btn-secondary" id="btnBackToSearch">Retour à la recherche</button>
+      </div>
+
+      <div class="manager-controls">
+        <div class="form-row">
+          <div class="field">
+            <label for="mgrCity">Ville</label>
+            <select id="mgrCity"></select>
+          </div>
+          <div class="field">
+            <label for="mgrPlace">Établissement / Lieu géré</label>
+            <select id="mgrPlace"></select>
+          </div>
+        </div>
+        <div class="place-preview" id="mgrPlaceInfo"></div>
+        <div class="mgr-stats" id="mgrStats"></div>
+      </div>
+
+      <div class="mgr-list" id="mgrList"></div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <div class="footer-inner">
+      <p>
+        <strong>Retrouvé</strong> — Prototype fonctionnel de gestion des objets perdus et trouvés (données enregistrées localement dans votre navigateur).
+      </p>
+      <div class="footer-links">
+        <button type="button" class="link-btn" id="btnOpenManagerFooter">Espace établissements</button>
+        <span aria-hidden="true">·</span>
+        <button type="button" class="link-btn" id="btnResetDemo">Réinitialiser les données de démo</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL DÉTAIL OBJET + CONTACT -->
+  <dialog id="itemDialog" class="dialog" aria-labelledby="dlgTitle">
+    <div class="dialog-header">
+      <div class="dialog-badges">
+        <span class="cat-pill" id="dlgCategory"></span>
+        <span class="badge" id="dlgStatusBadge"></span>
+      </div>
+      <button type="button" class="icon-btn" id="dlgClose" aria-label="Fermer la fiche">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18"></path>
+          <path d="m6 6 12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div class="dialog-body">
+      <div class="dialog-media" id="dlgMedia"></div>
+
+      <h2 id="dlgTitle" class="dialog-title"></h2>
+      <p class="muted dialog-meta" id="dlgMeta"></p>
+      <p class="dialog-desc" id="dlgDesc"></p>
+
+      <div class="info-box">
+        <div class="info-box-head">
+          <strong>Lieu de dépôt &amp; récupération</strong>
+          <span class="verified-chip" id="dlgVerified" hidden>Partenaire vérifié</span>
+        </div>
+        <p id="dlgPlaceName" class="place-title"></p>
+        <p id="dlgPlaceAddress" class="muted"></p>
+        <p id="dlgPlaceHours" class="muted"></p>
+        <p id="dlgPlaceHow" class="pickup-note"></p>
+        <p id="dlgStorageNote" class="storage-note" hidden></p>
+        <div class="contact-links" id="dlgPlaceContacts"></div>
+      </div>
+
+      <div class="info-box">
+        <strong id="dlgMessageHeading">Contacter au sujet de cet objet</strong>
+        <p class="muted small-text">Votre message reste confidentiel. Choisissez votre destinataire :</p>
+
+        <div class="recipient-toggle" role="group" aria-label="Destinataire du message">
+          <button type="button" class="recipient-btn active" id="btnRecipientPlace" data-target="place">Lieu de dépôt</button>
+          <button type="button" class="recipient-btn" id="btnRecipientFinder" data-target="finder">Personne ayant trouvé l’objet</button>
+        </div>
+
+        <div class="thread" id="dlgThread" aria-live="polite"></div>
+
+        <form id="dlgMessageForm">
+          <label for="dlgMessageInput" class="sr-only">Votre message</label>
+          <textarea id="dlgMessageInput" rows="3" placeholder="Bonjour, je pense que cet objet m’appartient. Voici un détail permettant de l’identifier…"></textarea>
+          <div class="dialog-form-actions">
+            <button type="submit" class="btn btn-primary">Envoyer le message</button>
+          </div>
+          <p class="form-status" id="dlgMessageStatus" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
